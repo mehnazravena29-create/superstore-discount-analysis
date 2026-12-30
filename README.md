@@ -16,7 +16,7 @@ Retail stores offer discounts to drive sales, but not every discount is profitab
 
 ## Process
 
-1. Checked data quality (duplicates, missing values, date formats). `TODO: add your findings here`
+1. Checked data quality (duplicates, missing values, date formats). `Checked data quality: no blank cells, all 9,994 order dates stored as valid dates, and 1 duplicate row (identical except for Row ID). The duplicate was kept because it has a negligible effect on the findings.`
 2. Added three helper columns:
    - `Bulan` (month): `=TEXT([@[Order Date]],"yyyy-mm")`
    - `Margin Profit` (profit margin): `=[@Profit]/[@Sales]`
@@ -68,5 +68,4 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts). Next steps: repeat the analysi
 
 ## Author
 
-Mehnaz Ravena,
-LinkedIn: `[TODO: add your link](https://www.linkedin.com/in/mehnaz-ravena-108058325)`
+Mehnaz Ravena, LinkedIn: [Mehnaz Ravena](https://www.linkedin.com/in/mehnaz-ravena-108058325)
