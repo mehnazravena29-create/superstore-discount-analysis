@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superstore: Discount Impact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-brand"><div class="brand-logo">SS</div><div class="brand-name"><span class="brand-company">Superstore</span><span class="brand-tagline">Analysis</span></div></div>
+  <nav class="sidebar-nav"><span class="nav-section-label">MENU</span><ul><li><a class="nav-item" href="#ringkasan"><span class="nav-icon">&#9632;</span><span>Overview</span></a></li><li><a class="nav-item" href="#grafik-kartu"><span class="nav-icon">&#9650;</span><span>Discounts</span></a></li><li><a class="nav-item" href="#sub"><span class="nav-icon">&#9679;</span><span>Sub-categories</span></a></li></ul></nav>
+  <div class="sidebar-footer"><div class="user-avatar">MR</div><div class="user-info"><span class="user-name">Mehnaz Ravena</span><span class="user-role">Data Analyst (portfolio)</span></div></div>
+</aside>
+<main class="main">
+  <header class="topnav">
+    <div class="topnav-left"><h1 class="page-title">The Impact of Discounts on Profit</h1><span class="page-subtitle" id="temuan"></span></div>
+    <select id="filter" aria-label="Category"><option value="">All categories</option><option>Furniture</option><option>Office Supplies</option><option>Technology</option></select>
+  </header>
+  <section class="stats-grid" id="ringkasan"><div class="stat-card accent-blue"><div class="stat-icon blue">&#36;</div><div class="stat-body"><span class="stat-label">Sales</span><span class="stat-value" id="k-jual"></span></div></div><div class="stat-card accent-purple"><div class="stat-icon purple">&#128202;</div><div class="stat-body"><span class="stat-label">Profit</span><span class="stat-value" id="k-profit"></span></div></div><div class="stat-card accent-teal"><div class="stat-icon teal">%</div><div class="stat-body"><span class="stat-label">Profit Margin</span><span class="stat-value" id="k-margin"></span></div></div><div class="stat-card accent-orange"><div class="stat-icon orange">&#9733;</div><div class="stat-body"><span class="stat-label">Order Lines</span><span class="stat-value" id="k-baris"></span></div></div></section>
+  <section class="card" id="grafik-kartu"><div class="card-header"><span class="card-title">Profit by Discount Group</span></div><div id="grafik"></div></section>
+  <section class="card table-card" id="sub"><div class="card-header"><span class="card-title">Profit by Sub-category</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Sub-category</th><th>Sales</th><th>Profit</th></tr></thead><tbody id="tabel"></tbody></table></div></section>
+  <footer class="page-footer">Source: Sample - Superstore. Counts are per order line. Discounts and losses are correlated; this does not prove causation.</footer>
+</main>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
