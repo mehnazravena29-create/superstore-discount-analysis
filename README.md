@@ -62,10 +62,13 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts). Next steps: repeat the analysi
 
 ## Repository Contents
 
-- `Superstore_Analysis.xlsx`: data, pivot tables, and summary
-- `images/`: screenshots of the chart and pivot tables
-- `README.md`: this document
+## Repository Contents
 
+- `Superstore_Analysis.xlsx`: data, pivot tables, and summary
+- `grafik-profit-diskon.jpg`: chart of profit by discount group
+- `index.html`, `style.css`, `script.js`, `data.js`: interactive dashboard
+- `README.md`: this document
+  
 ## Author
 
 Mehnaz Ravena, LinkedIn: [Mehnaz Ravena](https://www.linkedin.com/in/mehnaz-ravena-108058325)
