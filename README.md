@@ -68,6 +68,8 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts). Next steps: repeat the analysi
 - `grafik-profit-diskon.jpg`: chart of profit by discount group
 - `index.html`, `style.css`, `script.js`, `data.js`: interactive dashboard
 - `README.md`: this document
+
+  **Live dashboard:** [View here](https://mehnazravena29-create.github.io/superstore-discount-analysis/)
   
 ## Author
 
