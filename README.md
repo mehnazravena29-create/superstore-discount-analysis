@@ -43,7 +43,7 @@ Only 13.9% of order lines (1,393 of 9,994) had a discount above 20%, yet this gr
 
 **4. Technology has the largest loss per line.** The average loss per line at discounts above 20% was 197 for Technology, 101 for Furniture, and 69 for Office Supplies. However, Technology received large discounts least often (9.3% of its lines, compared with 25.6% for Furniture).
 
-![Profit by discount group](images/grafik-profit-diskon.png)
+![Profit by discount group](grafik-profit-diskon.jpg)
 
 ## Recommendation
 
