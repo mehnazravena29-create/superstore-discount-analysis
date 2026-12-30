@@ -68,4 +68,5 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts). Next steps: repeat the analysi
 
 ## Author
 
-Mehnaz Ravena, undergraduate Mathematics student at ITS. LinkedIn: `TODO: add your link`
+Mehnaz Ravena,
+LinkedIn: `[TODO: add your link](https://www.linkedin.com/in/mehnaz-ravena-108058325)`
