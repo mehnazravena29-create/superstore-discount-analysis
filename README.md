@@ -69,7 +69,7 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts). Next steps: repeat the analysi
 - `index.html`, `style.css`, `script.js`, `data.js`: interactive dashboard
 - `README.md`: this document
 
-  **Live dashboard:** [View here](https://mehnazravena29-create.github.io/superstore-discount-analysis/)
+  **Live dashboard:** [View here](https://mehnazrvn.github.io/superstore-discount-analysis/)
   
 ## Author
 
