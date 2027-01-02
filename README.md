@@ -1,4 +1,4 @@
-# Superstore Sales Analysis: The Effect of Discounts on Profit
+# Superstore Sales Analysis
 
 A sales analysis of a retail store, done in Excel and SQL, to answer one business question: **do big discounts reduce profit, and where is the effect largest?**
 
