@@ -2,7 +2,7 @@
 
 An analysis of retail sales data that answers one business question: **do large discounts reduce profit, and where is the impact greatest?**
 
-**Live dashboard:** [View here](https://mehnazravena29-create.github.io/superstore-discount-analysis/)
+**Live dashboard:** [View here](https://https://mehnazrvn.github.io/superstore-discount-analysis/)
 
 ## Problem
 
