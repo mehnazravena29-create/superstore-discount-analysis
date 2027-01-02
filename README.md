@@ -84,4 +84,4 @@ Microsoft Excel (pivot tables, `SUMIFS`, charts) and SQL (SQLite through DB Brow
 ## Author
 
 Mehnaz Ravena,
-LinkedIn: [linkedin.com/in/mehnaz-ravena-108058325](https://www.linkedin.com/in/mehnaz-ravena-108058325)
+LinkedIn: [Mehnaz Ravena](https://www.linkedin.com/in/mehnaz-ravena-108058325)
