@@ -1,83 +1,85 @@
-# Superstore Sales Analysis: Dampak Diskon terhadap Profit
+# Superstore Sales Analysis: The Effect of Discounts on Profit
 
-Analisis data penjualan toko ritel di Excel dan SQL untuk menjawab satu pertanyaan bisnis: **apakah diskon besar menurunkan profit, dan di mana dampaknya paling besar?**
+A sales analysis of a retail store, done in Excel and SQL, to answer one business question: **do big discounts reduce profit, and where is the effect largest?**
 
-## Masalah
+## Problem
 
-Toko ritel memberi diskon untuk mendorong penjualan, tetapi tidak semua diskon menguntungkan. Proyek ini mencari kategori dan sub-kategori produk yang paling terdampak oleh diskon besar, lalu merumuskan usulan kebijakan diskon.
+A retail store gives discounts to increase sales, but not every discount is profitable. This project looks for the product categories and sub-categories most affected by large discounts, and then suggests a discount policy to test.
 
 ## Data
 
-- **Sumber:** Sample - Superstore (Kaggle)
-- **Ukuran:** 9.994 baris pesanan dari 5.009 pesanan unik
-- **Kolom utama:** Order Date, Category, Sub-Category, Region, Sales, Discount, Profit
-- **Ringkasan:** total penjualan 2.297.200,86, total profit 286.397,02, margin keseluruhan 12,5%
-- **Catatan:** angka dihitung per baris pesanan, bukan per pesanan unik
+- **Source:** Sample - Superstore (Kaggle)
+- **Size:** 9,994 order rows from 5,009 unique orders
+- **Main columns:** Order Date, Category, Sub-Category, Region, Sales, Discount, Profit
+- **Summary:** total sales 2,297,200.86, total profit 286,397.02, overall margin 12.5%
+- **Note:** numbers are counted per order row, not per unique order
 
-## Proses
+## Process
 
-1. Memeriksa kualitas data (duplikat, nilai kosong, format tanggal). `TODO: tulis hasil pemeriksaan Anda di sini`
-2. Menambahkan tiga kolom bantu di Excel:
-   - `Bulan`: `=TEXT([@[Order Date]],"yyyy-mm")`
+1. Checked data quality (duplicates, missing values, date format). `TODO: write your data check result here`
+2. Added three helper columns in Excel:
+   - `Bulan` (month): `=TEXT([@[Order Date]],"yyyy-mm")`
    - `Margin Profit`: `=[@Profit]/[@Sales]`
-   - `Kelompok diskon`: `=IF([@Discount]=0,"0%",IF([@Discount]<=0.2,"1-20%",">20%"))`
-3. Membuat pivot table: profit per kategori, profit per sub-kategori Furniture, dan profit per kelompok diskon untuk tiap kategori.
-4. Memverifikasi hasil pivot dengan `SUMIFS` (profit Furniture = 18.451,27, sama dengan pivot).
-5. **Mengulang analisis dengan SQL (SQLite)** dan mencocokkan hasilnya dengan Excel. Total baris, total profit, dan profit per kelompok diskon sama persis. SQL juga dipakai untuk menelusuri sub-kategori, yang sulit dilihat dari pivot saja.
-6. Menyusun grafik dan ringkasan temuan.
+   - `Kelompok diskon` (discount group): `=IF([@Discount]=0,"0%",IF([@Discount]<=0.2,"1-20%",">20%"))`
+3. Built pivot tables: profit by category, profit by Furniture sub-category, and profit by discount group for each category.
+4. Verified the pivot results with `SUMIFS` (Furniture profit = 18,451.27, the same as the pivot).
+5. **Repeated the analysis in SQL (SQLite)** and compared it with Excel. Total rows, total profit, and profit by discount group match exactly. SQL was also used to look into sub-categories, which is harder to do from the pivot tables alone.
+6. Built charts and wrote a summary of the findings.
 
-## Temuan
+## Findings
 
-**1. Diskon di atas 20% merugi di ketiga kategori.**
+**1. Discounts above 20% lose money in all three categories.**
 
-| Kategori | 0% | 1-20% | >20% |
+| Category | 0% | 1-20% | >20% |
 |---|---|---|---|
-| Furniture | 58.133,08 | 14.795,95 | **-54.477,76** |
-| Office Supplies | 130.506,11 | 39.124,83 | **-47.140,14** |
-| Technology | 132.348,42 | 46.864,69 | **-33.758,16** |
+| Furniture | 58,133.08 | 14,795.95 | **-54,477.76** |
+| Office Supplies | 130,506.11 | 39,124.83 | **-47,140.14** |
+| Technology | 132,348.42 | 46,864.69 | **-33,758.16** |
 
-Hanya 13,9% baris (1.393 dari 9.994) memakai diskon di atas 20%, tetapi kelompok ini rugi bersih 135.376, setara 47% dari total profit.
+Only 13.9% of rows (1,393 of 9,994) have a discount above 20%, but this group loses 135,376 in total, which equals 47% of total profit.
 
-**2. Furniture punya margin terendah.** Margin Furniture hanya 2,5%, jauh di bawah Office Supplies (17,0%) dan Technology (17,4%). Penyebabnya dua sub-kategori yang merugi: Tables (-17.725) dan Bookcases (-3.473). Chairs (+26.590) dan Furnishings (+13.059) tetap untung.
+**2. Furniture has the lowest margin.** Furniture's margin is only 2.5%, far below Office Supplies (17.0%) and Technology (17.4%). Two sub-categories cause this: Tables (-17,725) and Bookcases (-3,473). Chairs (+26,590) and Furnishings (+13,059) stay profitable.
 
-**3. Tables paling terdampak di Furniture.** Sebanyak 55% baris Tables (176 dari 319) didiskon di atas 20%, dengan rata-rata rugi sekitar 174 per baris. Tanpa diskon, Tables rata-rata untung sekitar 184 per baris.
+**3. Tables are the most affected in Furniture.** 55% of Tables rows (176 of 319) have a discount above 20%, and each of those rows loses about 174 on average. Without a discount, a Tables row earns about 184 on average.
 
-**4. Machines menjelaskan kerugian Technology.** Technology rugi sekitar 197 per baris pada diskon >20%, dan hampir seluruhnya berasal dari Machines: 53 baris dengan rata-rata rugi sekitar 558 per baris. Tanpa diskon, baris Machines rata-rata untung sekitar 936.
+**4. Machines explain the Technology losses.** Technology loses about 197 per row at discounts above 20%, and almost all of it comes from Machines: 53 rows that lose about 558 each on average. Without a discount, a Machines row earns about 936 on average.
 
-**5. Pola yang sama muncul di sub-kategori lain.** Rata-rata profit per baris turun tajam saat diskon membesar:
+**5. The same pattern appears in other sub-categories.** Average profit per row falls sharply as discounts get bigger:
 
-| Sub-kategori | Tanpa diskon | Diskon 1-20% | Diskon >20% |
+| Sub-category | No discount | Discount 1-20% | Discount >20% |
 |---|---|---|---|
-| Machines (Technology) | +935,79 | +175,83 | **-557,65** |
-| Binders (Office Supplies) | +116,66 | +51,34 | **-62,82** |
-| Tables (Furniture) | +184,39 | -4,28 | **-174,42** |
+| Machines (Technology) | +935.79 | +175.83 | **-557.65** |
+| Binders (Office Supplies) | +116.66 | +51.34 | **-62.82** |
+| Tables (Furniture) | +184.39 | -4.28 | **-174.42** |
 
-Binders dan Machines untung secara keseluruhan, tetapi berbalik rugi pada baris dengan diskon besar.
+Binders and Machines are profitable overall, but they turn into losses on rows with big discounts.
 
-![Profit per kelompok diskon](images/grafik-profit-diskon.png)
+![Profit by discount group](images/grafik-profit-diskon.jpg)
+[View the dashboard](https://mehnazrvn.github.io/superstore-discount-analysis/)
 
-## Rekomendasi
+## Recommendation
 
-Uji batas diskon maksimal 20%, mulai dari Tables, Machines, dan Binders. Wajibkan persetujuan khusus untuk diskon di atas batas itu, dan pantau profit, volume penjualan, serta jumlah pelanggan selama uji coba.
+Test a maximum discount of 20%, starting with Tables, Machines, and Binders. Require special approval for discounts above that limit, and monitor profit, sales volume, and customer numbers during the test.
 
-## Keterbatasan
+## Limitations
 
-- Analisis ini menunjukkan **hubungan**, bukan sebab-akibat. Produk yang didiskon besar bisa saja memang lebih sulit laku atau berbiaya tinggi.
-- Jumlah dihitung per baris pesanan, bukan pesanan unik.
-- Baris Machines pada diskon >20% hanya 53, jadi angkanya sensitif terhadap beberapa transaksi besar dan perlu dikonfirmasi dengan data tambahan.
-- Dataset adalah data contoh, sehingga temuan ini untuk latihan analisis, bukan kesimpulan tentang bisnis nyata.
+- This analysis shows a **relationship**, not a cause. Products with big discounts may simply be harder to sell or cost more.
+- Counts are order rows, not unique orders.
+- Machines has only 53 rows at discounts above 20%, so the result is sensitive to a few large transactions and should be confirmed with more data.
+- The dataset is a sample, so these findings are a practice analysis, not conclusions about a real business.
 
 ## Tools
 
-Microsoft Excel (pivot table, `SUMIFS`, grafik) dan SQL (SQLite lewat DB Browser for SQLite). Rencana lanjutan: membuat dashboard di Power BI.
+Microsoft Excel (pivot tables, `SUMIFS`, charts) and SQL (SQLite through DB Browser for SQLite). Next step: build a dashboard in Power BI.
 
-## Isi repositori
+## Repository contents
 
-- `Superstore_Analysis.xlsx`: data, pivot, dan ringkasan
-- `sql/superstore_queries.sql`: sembilan query SQL beserta hasil yang diharapkan
-- `images/`: tangkapan layar grafik dan pivot
-- `README.md`: dokumen ini
+- `Superstore_Analysis.xlsx`: data, pivot tables, and summary
+- `sql/superstore_queries.sql`: nine SQL queries with the expected results
+- `images/`: screenshots of the charts and pivot tables
+- `README.md`: this document
 
-## Penulis
+## Author
 
-Mehnaz Ravena, mahasiswa S1 Matematika ITS. LinkedIn: `TODO: tambahkan tautan Anda`
+Mehnaz Ravena,
+LinkedIn: [linkedin.com/in/mehnaz-ravena-108058325](https://www.linkedin.com/in/mehnaz-ravena-108058325)
