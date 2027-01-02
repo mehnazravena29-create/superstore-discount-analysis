@@ -54,12 +54,14 @@ Only 13.9% of rows (1,393 of 9,994) have a discount above 20%, but this group lo
 
 Binders and Machines are profitable overall, but they turn into losses on rows with big discounts.
 
-![Profit by discount group](images/grafik-profit-diskon.jpg)
-[View the dashboard](https://mehnazrvn.github.io/superstore-discount-analysis/)
+![Profit by discount group](https://github.com/mehnazrvn/superstore-discount-analysis/blob/main/grafik-profit-diskon.jpg)
+
 
 ## Recommendation
 
 Test a maximum discount of 20%, starting with Tables, Machines, and Binders. Require special approval for discounts above that limit, and monitor profit, sales volume, and customer numbers during the test.
+
+[View the dashboard](https://mehnazrvn.github.io/superstore-discount-analysis/)
 
 ## Limitations
 
